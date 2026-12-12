@@ -1,0 +1,12 @@
+
+=================================================================
+Dataset: restaurant-and-market-health-inspections.csv
+Total records: 67573
+Total columns: 20
+Duplicate records: 0
+
+=================================================================
+Dataset: restaurant-and-market-health-violations.csv
+Total records: 313675
+Total columns: 25
+Duplicate records: 0

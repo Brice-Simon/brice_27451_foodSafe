@@ -1,0 +1,29 @@
+
+# Python environments
+.venv/
+venv/
+innovation/.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Local database exports and backups
+*.dmp
+*.trc
+
+# Editor settings
+.vscode/
+.idea/

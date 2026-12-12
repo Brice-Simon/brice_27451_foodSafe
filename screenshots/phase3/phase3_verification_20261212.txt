@@ -1,0 +1,140 @@
+==========================================
+FOODSAFE INSPECT - PHASE III VERIFICATION
+==========================================
+
+VERIFICAT                                                                                                                                                                                                                   
+---------                                                                                                                                                                                                                   
+12-DEC-26                                                                                                                                                                                                                   
+
+1 row selected.
+
+===== CDB AND PDB STATUS =====
+
+NAME                                                                                                                             OPEN_MODE                                                                                  
+-------------------------------------------------------------------------------------------------------------------------------- ----------                                                                                 
+BR_PDB_27451                                                                                                                     READ WRITE                                                                                 
+D_27451_BRICE_FOODSAFE_DB                                                                                                        READ WRITE                                                                                 
+ORCLPDB                                                                                                                          READ WRITE                                                                                 
+PDB$SEED                                                                                                                         READ ONLY                                                                                  
+
+4 rows selected.
+
+===== FOODSAFE SAVED STATE =====
+
+CON_NAME                                                                                                                         STATE                                                                                      
+-------------------------------------------------------------------------------------------------------------------------------- --------------                                                                             
+D_27451_BRICE_FOODSAFE_DB                                                                                                        OPEN                                                                                       
+
+1 row selected.
+
+
+Session altered.
+
+===== CURRENT FOODSAFE CONTAINER =====
+
+DATABASE_NAME                                                                                                                                                                                                               
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CONTAINER_NAME                                                                                                                                                                                                              
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SERVICE_NAME                                                                                                                                                                                                                
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+D_27451_BRICE_FOODSAFE_DB                                                                                                                                                                                                   
+D_27451_BRICE_FOODSAFE_DB                                                                                                                                                                                                   
+d_27451_brice_foodsafe_db                                                                                                                                                                                                   
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+===== ADMINISTRATOR AND DEFAULT TABLESPACES =====
+
+USERNAME                                                                                                                         DEFAULT_TABLESPACE             TEMPORARY_TABLESPACE                                        
+-------------------------------------------------------------------------------------------------------------------------------- ------------------------------ ------------------------------                              
+BRICE_ADMIN                                                                                                                      FOODSAFE_DATA                  FOODSAFE_TEMP                                               
+
+1 row selected.
+
+===== TABLESPACE STATUS =====
+
+TABLESPACE_NAME                CONTENTS              STATUS                                                                                                                                                                 
+------------------------------ --------------------- ---------                                                                                                                                                              
+FOODSAFE_DATA                  PERMANENT             ONLINE                                                                                                                                                                 
+FOODSAFE_IDX                   PERMANENT             ONLINE                                                                                                                                                                 
+FOODSAFE_TEMP                  TEMPORARY             ONLINE                                                                                                                                                                 
+
+3 rows selected.
+
+===== PERMANENT TABLESPACE SIZE AND AUTOEXTEND =====
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB                                                                                                                                                         
+------------------------------ ---------- --- ---------- ----------                                                                                                                                                         
+FOODSAFE_DATA                         100 YES         10       1024                                                                                                                                                         
+FOODSAFE_IDX                           50 YES         10        500                                                                                                                                                         
+
+2 rows selected.
+
+===== TEMPORARY TABLESPACE SIZE AND AUTOEXTEND =====
+
+TABLESPACE_NAME                   SIZE_MB AUT    NEXT_MB     MAX_MB                                                                                                                                                         
+------------------------------ ---------- --- ---------- ----------                                                                                                                                                         
+FOODSAFE_TEMP                          50 YES         10        500                                                                                                                                                         
+
+1 row selected.
+
+===== ADMINISTRATOR TABLESPACE QUOTAS =====
+
+TABLESPACE_NAME                 MAX_BYTES                                                                                                                                                                                   
+------------------------------ ----------                                                                                                                                                                                   
+FOODSAFE_DATA                          -1                                                                                                                                                                                   
+FOODSAFE_IDX                           -1                                                                                                                                                                                   
+
+2 rows selected.
+
+===== HTTPS PORT =====
+
+HTTPS_PORT                                                                                                                                                                                                                  
+----------                                                                                                                                                                                                                  
+      5551                                                                                                                                                                                                                  
+
+1 row selected.
+
+
+Session altered.
+
+===== ARCHIVE LOG MODE =====
+Database log mode              Archive Mode
+Automatic archival             Enabled
+Archive destination            D:\USER\APP\ORADATA\ORCL\ARCHIVELOG
+Oldest online log sequence     51
+Next log sequence to archive   53
+Current log sequence           53
+===== ARCHIVE DESTINATION STATUS =====
+
+   DEST_ID STATUS                                                                                                                                                                                                           
+---------- ---------                                                                                                                                                                                                        
+DESTINATION                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ERROR                                                                                                                                                                                                                       
+-----------------------------------------------------------------                                                                                                                                                           
+         1 VALID                                                                                                                                                                                                            
+D:\USER\APP\ORADATA\ORCL\ARCHIVELOG                                                                                                                                                                                         
+                                                                                                                                                                                                                            
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+===== RECENT ARCHIVED LOGS =====
+
+ SEQUENCE#                                                                                                                                                                                                                  
+----------                                                                                                                                                                                                                  
+NAME                                                                                                                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+COMPLETIO                                                                                                                                                                                                                   
+---------                                                                                                                                                                                                                   
+        52                                                                                                                                                                                                                  
+D:\USER\APP\ORADATA\ORCL\ARCHIVELOG\ARC0000000052_1244402852.0001                                                                                                                                                           
+12-DEC-26                                                                                                                                                                                                                   
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+===== PHASE III VERIFICATION FINISHED =====

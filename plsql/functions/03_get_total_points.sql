@@ -1,0 +1,42 @@
+/*
+Student: Bizaba Loic
+Project: FoodSafe Inspect
+Phase V - PL/SQL Development
+Script: 03_get_total_points.sql
+*/
+
+CREATE OR REPLACE FUNCTION FN_GET_TOTAL_POINTS (
+    P_SERIAL IN INSPECTION.SERIAL_NUMBER%TYPE
+)
+RETURN NUMBER
+IS
+    V_POINTS NUMBER;
+    V_EXISTS NUMBER;
+BEGIN
+    IF P_SERIAL IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20121,
+            'Inspection serial number is required.');
+    END IF;
+
+    SELECT COUNT(*) INTO V_EXISTS
+    FROM INSPECTION
+    WHERE SERIAL_NUMBER = P_SERIAL;
+
+    IF V_EXISTS = 0 THEN
+        RAISE_APPLICATION_ERROR(-20122,
+            'Inspection record was not found.');
+    END IF;
+
+    SELECT NVL(SUM(POINTS), 0)
+    INTO V_POINTS
+    FROM INSPECTION_VIOLATION
+    WHERE SERIAL_NUMBER = P_SERIAL;
+
+    RETURN V_POINTS;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END FN_GET_TOTAL_POINTS;
+/
+SHOW ERRORS FUNCTION FN_GET_TOTAL_POINTS;

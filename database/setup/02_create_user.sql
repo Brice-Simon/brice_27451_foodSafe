@@ -1,0 +1,43 @@
+-- Student: Nsabimana Simon Brice
+-- Student ID: 27451
+-- Group: Thursday Group D
+-- Project: FoodSafe Inspect
+-- Run as SYSDBA. This script switches into the FoodSafe PDB.
+-- Existing administrator passwords are not changed.
+-- If creating a missing user, replace ADMIN_PASSWORD first.
+
+SET SERVEROUTPUT ON
+WHENEVER SQLERROR EXIT SQL.SQLCODE
+DEFINE ADMIN_PASSWORD = 'REPLACE_WITH_LOCAL_PASSWORD'
+
+ALTER SESSION SET CONTAINER = D_27451_BRICE_FOODSAFE_DB;
+
+DECLARE
+    l_count NUMBER;
+BEGIN
+    SELECT COUNT(*)
+    INTO l_count
+    FROM DBA_USERS
+    WHERE USERNAME = 'BRICE_ADMIN';
+
+    IF l_count = 0 THEN
+        EXECUTE IMMEDIATE
+            'CREATE USER BRICE_ADMIN IDENTIFIED BY "&&ADMIN_PASSWORD"';
+        DBMS_OUTPUT.PUT_LINE('BRICE_ADMIN created.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('BRICE_ADMIN already exists; creation skipped.');
+    END IF;
+
+    EXECUTE IMMEDIATE
+        'ALTER USER BRICE_ADMIN DEFAULT TABLESPACE FOODSAFE_DATA
+         TEMPORARY TABLESPACE FOODSAFE_TEMP
+         QUOTA UNLIMITED ON FOODSAFE_DATA
+         QUOTA UNLIMITED ON FOODSAFE_IDX';
+
+    EXECUTE IMMEDIATE 'GRANT DBA TO BRICE_ADMIN';
+
+    DBMS_OUTPUT.PUT_LINE('BRICE_ADMIN defaults, quotas and DBA role verified.');
+END;
+/
+
+UNDEFINE ADMIN_PASSWORD

@@ -1,0 +1,21 @@
+Column,Missing values,Unique values,Data type
+serial_number,0,67573,See CSV source
+activity_date,0,860,See CSV source
+facility_name,0,12071,See CSV source
+score,0,36,See CSV source
+grade,3,4,See CSV source
+service_code,0,2,See CSV source
+service_description,0,2,See CSV source
+employee_id,0,143,See CSV source
+facility_address,0,11782,See CSV source
+facility_city,0,1,See CSV source
+facility_id,0,13545,See CSV source
+facility_state,0,1,See CSV source
+facility_zip,0,1053,See CSV source
+owner_id,0,11786,See CSV source
+owner_name,0,11566,See CSV source
+pe_description,0,30,See CSV source
+program_element_pe,0,18,See CSV source
+program_name,29,12928,See CSV source
+program_status,0,2,See CSV source
+record_id,0,14558,See CSV source

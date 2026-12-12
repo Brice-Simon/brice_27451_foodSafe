@@ -1,0 +1,41 @@
+/*
+Student: Bizaba Loic
+Project: FoodSafe Inspect
+Phase V - PL/SQL Development
+Script: 02_count_violations.sql
+*/
+
+CREATE OR REPLACE FUNCTION FN_COUNT_VIOLATIONS (
+    P_SERIAL IN INSPECTION.SERIAL_NUMBER%TYPE
+)
+RETURN NUMBER
+IS
+    V_COUNT NUMBER;
+    V_EXISTS NUMBER;
+BEGIN
+    IF P_SERIAL IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20111,
+            'Inspection serial number is required.');
+    END IF;
+
+    SELECT COUNT(*) INTO V_EXISTS
+    FROM INSPECTION
+    WHERE SERIAL_NUMBER = P_SERIAL;
+
+    IF V_EXISTS = 0 THEN
+        RAISE_APPLICATION_ERROR(-20112,
+            'Inspection record was not found.');
+    END IF;
+
+    SELECT COUNT(*) INTO V_COUNT
+    FROM INSPECTION_VIOLATION
+    WHERE SERIAL_NUMBER = P_SERIAL;
+
+    RETURN V_COUNT;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        RAISE;
+END FN_COUNT_VIOLATIONS;
+/
+SHOW ERRORS FUNCTION FN_COUNT_VIOLATIONS;

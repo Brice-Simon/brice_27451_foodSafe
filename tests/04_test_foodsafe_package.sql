@@ -1,0 +1,70 @@
+﻿-- Student: Bizaba Loic
+-- Student ID: [INSERT STUDENT ID]
+-- Group: [INSERT GROUP]
+-- Project: FoodSafe Inspect
+-- Phase V: Package batch-processing test
+
+SET SERVEROUTPUT ON
+SET VERIFY OFF
+
+DECLARE
+    V_CREATED_COUNT PLS_INTEGER := 0;
+    V_BEFORE_COUNT  PLS_INTEGER := 0;
+    V_DURING_COUNT  PLS_INTEGER := 0;
+    V_AFTER_COUNT  PLS_INTEGER := 0;
+BEGIN
+    SELECT COUNT(*)
+    INTO V_BEFORE_COUNT
+    FROM REINSPECTION_TASK;
+
+    DBMS_OUTPUT.PUT_LINE('Tasks before test: ' || V_BEFORE_COUNT);
+
+    PKG_FOODSAFE_OPERATIONS.PR_CREATE_REINSPECTION_BATCH(
+        P_DUE_DATE      => SYSDATE + 30,
+        P_MAX_ROWS      => 5,
+        P_CREATED_COUNT => V_CREATED_COUNT
+    );
+
+    SELECT COUNT(*)
+    INTO V_DURING_COUNT
+    FROM REINSPECTION_TASK;
+
+    DBMS_OUTPUT.PUT_LINE('Tasks created by package: ' || V_CREATED_COUNT);
+    DBMS_OUTPUT.PUT_LINE('Tasks during test: ' || V_DURING_COUNT);
+
+    IF V_CREATED_COUNT = 0 THEN
+        DBMS_OUTPUT.PUT_LINE(
+            'NOTICE: No eligible Grade C inspections without existing tasks were found.'
+        );
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('BULK PROCESSING TEST: SUCCESS');
+    END IF;
+
+    ROLLBACK;
+
+    SELECT COUNT(*)
+    INTO V_AFTER_COUNT
+    FROM REINSPECTION_TASK;
+
+    DBMS_OUTPUT.PUT_LINE('Tasks after ROLLBACK: ' || V_AFTER_COUNT);
+
+    IF V_AFTER_COUNT = V_BEFORE_COUNT THEN
+        DBMS_OUTPUT.PUT_LINE('TRANSACTION ROLLBACK TEST: PASSED');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('TRANSACTION ROLLBACK TEST: FAILED');
+    END IF;
+
+EXCEPTION
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('TEST ERROR: ' || SQLERRM);
+        RAISE;
+END;
+/
+
+PROMPT ==========================================
+PROMPT FINAL TASK COUNT AFTER TEST
+PROMPT ==========================================
+
+SELECT COUNT(*) AS REINSPECTION_TASK_COUNT
+FROM REINSPECTION_TASK;

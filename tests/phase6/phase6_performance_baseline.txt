@@ -1,0 +1,104 @@
+SQL> 
+SQL> SET PAGESIZE 100
+SQL> SET LINESIZE 220
+SQL> SET SERVEROUTPUT ON
+SQL> 
+SQL> PROMPT === PDB AND USER ===
+=== PDB AND USER ===
+SQL> SELECT SYS_CONTEXT('USERENV','CON_NAME') AS PDB_NAME,
+  2         USER AS CONNECTED_SCHEMA
+  3  FROM DUAL;
+
+PDB_NAME                                                                                                                                                                                                                    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+CONNECTED_SCHEMA                                                                                                                                                                                                            
+--------------------------------------------------------------------------------------------------------------------------------                                                                                            
+D_27451_BRICE_FOODSAFE_DB                                                                                                                                                                                                   
+BRICE_ADMIN                                                                                                                                                                                                                 
+                                                                                                                                                                                                                            
+
+1 row selected.
+
+SQL> 
+SQL> PROMPT === HOLIDAY TABLES ===
+=== HOLIDAY TABLES ===
+SQL> SELECT TABLE_NAME, COLUMN_ID, COLUMN_NAME, DATA_TYPE,
+  2         DATA_LENGTH, NULLABLE
+  3  FROM USER_TAB_COLUMNS
+  4  WHERE TABLE_NAME IN ('HOLIDAY','HOLIDAYS')
+  5  ORDER BY TABLE_NAME, COLUMN_ID;
+
+no rows selected
+
+SQL> 
+SQL> PROMPT === AUDIT LOG ===
+=== AUDIT LOG ===
+SQL> SELECT COLUMN_ID, COLUMN_NAME, DATA_TYPE,
+  2         DATA_LENGTH, NULLABLE
+  3  FROM USER_TAB_COLUMNS
+  4  WHERE TABLE_NAME = 'AUDIT_LOG'
+  5  ORDER BY COLUMN_ID;
+
+no rows selected
+
+SQL> 
+SQL> PROMPT === ERROR LOG ===
+=== ERROR LOG ===
+SQL> SELECT COLUMN_ID, COLUMN_NAME, DATA_TYPE,
+  2         DATA_LENGTH, NULLABLE
+  3  FROM USER_TAB_COLUMNS
+  4  WHERE TABLE_NAME = 'ERROR_LOG'
+  5  ORDER BY COLUMN_ID;
+
+no rows selected
+
+SQL> 
+SQL> PROMPT === EXISTING TRIGGERS ===
+=== EXISTING TRIGGERS ===
+SQL> SELECT TRIGGER_NAME, TABLE_NAME, STATUS,
+  2         TRIGGER_TYPE, TRIGGERING_EVENT
+  3  FROM USER_TRIGGERS
+  4  ORDER BY TABLE_NAME, TRIGGER_NAME;
+
+no rows selected
+
+SQL> 
+SQL> PROMPT === EXISTING CONSTRAINTS ===
+=== EXISTING CONSTRAINTS ===
+SQL> SELECT TABLE_NAME, CONSTRAINT_NAME,
+  2         CONSTRAINT_TYPE, STATUS
+  3  FROM USER_CONSTRAINTS
+  4  WHERE TABLE_NAME IN ('HOLIDAY','HOLIDAYS','AUDIT_LOG','ERROR_LOG')
+  5  ORDER BY TABLE_NAME, CONSTRAINT_TYPE;
+
+no rows selected
+
+SQL> 
+SQL> PROMPT === EXISTING PHASE V OBJECTS ===
+=== EXISTING PHASE V OBJECTS ===
+SQL> SELECT OBJECT_NAME, OBJECT_TYPE, STATUS
+  2  FROM USER_OBJECTS
+  3  WHERE OBJECT_TYPE IN ('PROCEDURE','FUNCTION','PACKAGE','PACKAGE BODY')
+  4  ORDER BY OBJECT_TYPE, OBJECT_NAME;
+
+OBJECT_NAME                                                                                                                      OBJECT_TYPE             STATUS                                                             
+-------------------------------------------------------------------------------------------------------------------------------- ----------------------- -------                                                            
+FN_COUNT_VIOLATIONS                                                                                                              FUNCTION                VALID                                                              
+FN_GET_FACILITY_SCORE                                                                                                            FUNCTION                VALID                                                              
+FN_GET_INSPECTION_GRADE                                                                                                          FUNCTION                VALID                                                              
+FN_GET_TOTAL_POINTS                                                                                                              FUNCTION                VALID                                                              
+FN_IS_REINSPECTION_OVERDUE                                                                                                       FUNCTION                VALID                                                              
+PKG_FOODSAFE_OPERATIONS                                                                                                          PACKAGE                 VALID                                                              
+PKG_FOODSAFE_OPERATIONS                                                                                                          PACKAGE BODY            VALID                                                              
+PR_ASSIGN_REINSPECTION                                                                                                           PROCEDURE               VALID                                                              
+PR_COMPLETE_REINSPECTION                                                                                                         PROCEDURE               VALID                                                              
+PR_CREATE_REINSPECTION                                                                                                           PROCEDURE               VALID                                                              
+PR_GENERATE_ALERT                                                                                                                PROCEDURE               VALID                                                              
+
+11 rows selected.
+
+SQL> 
+SQL> PROMPT === BASELINE COMPLETE ===
+=== BASELINE COMPLETE ===
+SQL> 
+SQL> SPOOL OFF
