@@ -1,268 +1,167 @@
-\# FoodSafe Inspect
 
+# FoodSafe Inspect
+## Restaurant Hygiene Inspection and Re-Inspection Scheduler
 
+**INSY 8311 Final Practicum Project – Oracle Database and PL/SQL**
 
-\*\*A Database-Driven Food Safety Inspection Management System\*\*
+## Student Information
 
+- **Student:** Nsabimana Simon Brice
+- **Student ID:** 27451
 
+## 1. Project Overview
 
-\## Project Overview
+FoodSafe Inspect is a database-driven food safety inspection management system built around restaurant and market health inspection data.
 
+The project focuses on organizing inspection records, managing violations, calculating inspection scores and grades, supporting inspection analysis, and monitoring facilities requiring reinspection.
 
+It uses Oracle Database and PL/SQL, supported by Python-based data processing and a local web dashboard.
 
-FoodSafe Inspect is a database project built around restaurant and market health inspection data. It focuses on organizing inspection records, managing violations, supporting inspection analysis, and improving the monitoring of facilities requiring reinspection.
+## 2. Problem Statement
 
+Food safety inspectors may rely on paper records or spreadsheets to track restaurant visits and inspection outcomes. This can make it difficult to monitor failed businesses and identify when follow-up inspections are due.
 
+FoodSafe Inspect provides a structured database system for managing inspection information and supporting reinspection monitoring.
 
-The project uses Oracle Database and PL/SQL, supported by Python-based data loading and a local web dashboard.
+## 3. Project Objectives
 
+- Design and implement a structured relational database for food safety inspection data.
+- Clean, transform, and load inspection datasets.
+- Apply database normalization, constraints, indexes, and views.
+- Develop PL/SQL procedures, functions, packages, and analytical queries.
+- Evaluate database performance through execution plans and trace analysis.
+- Implement automated reinspection alerts and a monitoring dashboard.
 
+## 4. Data Source
 
-\## Objectives
+The project uses the City of Los Angeles Restaurant and Market Health Inspection dataset.
 
+**Source:** City of Los Angeles Open Data, via Kaggle.
 
+https://www.kaggle.com/datasets/cityofLA/la-restaurant-market-health-data
 
-\- Design and implement a structured relational database for food safety inspection data.
+## 5. Technology Stack
 
-\- Clean, transform, and load inspection datasets.
+- **Database:** Oracle Database 21c Express Edition
+- **Database programming:** SQL and PL/SQL
+- **Data processing:** Python
+- **Python libraries:** pandas, openpyxl, python-oracledb, Flask
+- **Dashboard:** HTML, CSS, JavaScript and Flask
+- **Diagrams:** diagrams.net
+- **Version control:** Git and GitHub
 
-\- Apply database normalization, constraints, indexes, and views.
-
-\- Develop PL/SQL procedures, functions, packages, and analytical queries.
-
-\- Evaluate database performance through execution plans and trace analysis.
-
-\- Implement automated reinspection alerts and a monitoring dashboard.
-
-
-
-\## Technology Stack
-
-
-
-\- \*\*Database:\*\* Oracle Database 21c Express Edition
-
-\- \*\*Database programming:\*\* SQL and PL/SQL
-
-\- \*\*Data processing:\*\* Python
-
-\- \*\*Python libraries:\*\* pandas, openpyxl, python-oracledb, Flask
-
-\- \*\*Dashboard:\*\* HTML, CSS, JavaScript and Flask
-
-\- \*\*Diagrams:\*\* diagrams.net
-
-\- \*\*Version control:\*\* Git and GitHub
-
-
-
-\## Repository Structure
-
-
+## 6. Repository Structure
 
 ```text
-
 FoodSafe-Inspect/
-
 ├── data/
-
 │   └── raw/
-
 ├── database/
-
 │   ├── setup/
-
 │   ├── ddl/
-
 │   ├── dml/
-
 │   └── tests/
-
 ├── docs/
-
-│   ├── business\_process/
-
+│   ├── business_process/
 │   ├── design/
-
 │   ├── performance/
-
+│   ├── research/
 │   ├── pipeline/
-
 │   ├── presentation/
-
-│   ├── proposal/
-
-│   └── research/
-
+│   └── proposal/
 ├── innovation/
-
 ├── plsql/
-
 │   ├── analytics/
-
 │   ├── functions/
-
 │   ├── packages/
-
 │   ├── procedures/
-
 │   └── triggers/
-
 ├── queries/
-
 ├── screenshots/
-
 │   ├── phase0/
-
 │   ├── phase1/
-
 │   ├── phase2/
-
 │   ├── phase3/
-
 │   ├── phase4/
-
 │   ├── phase5/
-
 │   ├── phase6/
-
 │   └── phase7/
-
 ├── scripts/
-
-│   ├── data\_loading/
-
-│   └── data\_profiling/
-
+│   ├── data_loading/
+│   └── data_profiling/
 ├── tests/
-
 ├── .gitignore
-
+├── .gitattributes
 └── README.md
-
 ```
 
-
-
-\## Database
-
-
+## 7. Database Implementation
 
 The project uses Oracle Database 21c XE and a dedicated pluggable database.
 
-
-
 The database design includes entities for inspections, facilities, owners, inspectors, violations, and related operational records.
-
-
 
 The implementation includes:
 
+- Table creation and relational constraints.
+- Indexes and database views.
+- Data staging, cleaning, and loading.
+- PL/SQL procedures and functions.
+- PL/SQL packages and analytical queries.
+- Database testing and validation.
 
+## 8. Phase VII: Smart Automation and Dashboard
 
-\- Table creation and relational constraints.
+The Phase VII implementation introduces smart automation for reinspection monitoring.
 
-\- Indexes and views.
+Implemented components include:
 
-\- Data staging, cleaning, and loading.
+- Reinspection task management.
+- Automated generation of due-soon and overdue alerts.
+- Duplicate alert prevention.
+- An Oracle Scheduler job configured for daily execution.
+- A Flask dashboard connected to Oracle.
+- Monitoring of reinspection tasks, alerts, and scheduler status.
 
-\- PL/SQL procedures and functions.
+The dashboard is intended for local academic demonstration and runs at:
 
-\- PL/SQL packages and analytical queries.
+`http://127.0.0.1:5000`
 
-\- Database testing and validation.
-
-
-
-\## Phase VII: Smart Automation and Dashboard
-
-
-
-The Phase VII implementation includes:
-
-
-
-\- Reinspection task management.
-
-\- Automated generation of due-soon and overdue alerts.
-
-\- An Oracle Scheduler job configured for daily execution.
-
-\- A Flask dashboard connected to Oracle.
-
-\- Monitoring of reinspection tasks, alerts, and scheduler status.
-
-
-
-The dashboard is intended for local academic demonstration and runs on `127.0.0.1:5000`.
-
-
-
-\## Running the Dashboard
-
-
+## 9. Running the Dashboard
 
 Requirements:
 
-
-
-\- Python 3.10 or newer.
-
-\- Oracle Database running and accessible.
-
-\- The FoodSafe Oracle PDB configured.
-
-\- Dependencies installed from `innovation/requirements.txt`.
-
-
+- Python 3.10 or newer.
+- Oracle Database running and accessible.
+- The FoodSafe Oracle PDB configured.
+- Dependencies installed from `innovation/requirements.txt`.
+- Oracle credentials configured through environment variables.
 
 For detailed setup and troubleshooting, see `innovation/README.md`.
 
-
-
 Do not commit database passwords or other credentials.
 
-
-
-\## Documentation and Evidence
-
-
+## 10. Documentation and Evidence
 
 The `docs/` directory contains project research, database design, business-process documentation, performance reports, and phase-specific documentation.
 
+The `screenshots/` directory contains implementation and testing evidence organized by project phase.
 
+## 11. Data and Reproducibility
 
-The `screenshots/` directory is reserved for genuine implementation and testing evidence from each project phase.
+The original datasets are stored under `data/raw/`.
 
-
-
-\## Data and Reproducibility
-
-
-
-The project uses restaurant and market health inspection datasets.
-
-
-
-The original datasets are stored under `data/raw/`. Large datasets may need to be obtained separately if they exceed GitHub's file-size limits.
-
-
+The large violations dataset is tracked using Git Large File Storage (Git LFS). Users cloning the repository should have Git LFS installed to retrieve the original dataset.
 
 Database setup scripts are located in `database/setup/`. SQL scripts for schema creation, data loading, and testing are organized in their respective directories.
 
+## 12. Planned Innovation
 
+The project explores smart automation through scheduler-based monitoring, alerts, and dashboard integration to support more effective reinspection management.
 
-\## Academic Project
+---
 
-
-
-\*\*Project:\*\* FoodSafe Inspect  
-
-\*\*Database:\*\* Oracle Database 21c XE  
-
-\*\*Purpose:\*\* Academic database development and implementation project.
-
-
-
-
-
+**Project:** FoodSafe Inspect  
+**Course:** INSY 8311 Final Practicum  
+**Database:** Oracle Database 21c XE  
+**Student ID:** 27451
