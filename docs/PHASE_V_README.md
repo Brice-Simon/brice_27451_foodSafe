@@ -1,11 +1,11 @@
-# FoodSafe Inspect – Phase V: PL/SQL Programming
+﻿# FoodSafe Inspect Ã¢â‚¬â€œ Phase V: PL/SQL Programming
 
-**Student:** Bizaba Loic  
-**Student ID:** [INSERT STUDENT ID]  
-**Group:** [INSERT GROUP]  
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Academic Year:** 2026–2027  
-**Database:** Oracle Database 21c  
+**Student:** Nsabimana Simon Brice
+**Student ID:** 27451
+**Group:** Thursday Group D
+**Course:** INSY 8311 - Database Development with PL/SQL
+**Academic Year:** 2026Ã¢â‚¬â€œ2027
+**Database:** Oracle Database 21c
 **PDB:** D_27451_BRICE_FOODSAFE_DB
 
 ---
@@ -156,11 +156,11 @@ Five analytical queries use Oracle window functions.
 
 | Query | Window function | Business question and value |
 |---|---|---|
-| 01 – Facility ranking | RANK() | Ranks facilities by average inspection score, helping identify higher- and lower-scoring facilities. |
-| 02 – Latest inspection | ROW_NUMBER() | Selects the most recent inspection per facility, supporting current facility review. |
-| 03 – Previous inspection comparison | LAG() | Compares each inspection score with the previous inspection at the same facility, showing score changes over time. |
-| 04 – Cumulative inspections | SUM() OVER() | Shows daily and cumulative inspection volumes, supporting workload and activity analysis. |
-| 05 – Violation frequency | DENSE_RANK() | Ranks violation types by frequency, helping identify recurring public-health compliance issues. |
+| 01 Ã¢â‚¬â€œ Facility ranking | RANK() | Ranks facilities by average inspection score, helping identify higher- and lower-scoring facilities. |
+| 02 Ã¢â‚¬â€œ Latest inspection | ROW_NUMBER() | Selects the most recent inspection per facility, supporting current facility review. |
+| 03 Ã¢â‚¬â€œ Previous inspection comparison | LAG() | Compares each inspection score with the previous inspection at the same facility, showing score changes over time. |
+| 04 Ã¢â‚¬â€œ Cumulative inspections | SUM() OVER() | Shows daily and cumulative inspection volumes, supporting workload and activity analysis. |
+| 05 Ã¢â‚¬â€œ Violation frequency | DENSE_RANK() | Ranks violation types by frequency, helping identify recurring public-health compliance issues. |
 
 `RANK()` assigns the same rank to tied values and leaves gaps in subsequent rank numbers. `DENSE_RANK()` assigns the same rank to ties without leaving gaps. `ROW_NUMBER()` assigns a unique sequence within each facility partition. `LAG()` retrieves the preceding score in the ordered inspection history. The cumulative `SUM()` uses an ordered window from the first row through the current row.
 
@@ -224,3 +224,4 @@ Names are descriptive and use uppercase words separated by underscores.
 Phase V adds reusable PL/SQL business logic, database-side validation, bulk processing, transaction management, exception handling, and analytical reporting to FoodSafe Inspect.
 
 The implementation builds on the existing database schema and inspection data. Final submission should include the SQL source files, test scripts, this README, final validation output, and screenshots showing the database environment and test evidence.
+

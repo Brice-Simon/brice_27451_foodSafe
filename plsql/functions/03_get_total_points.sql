@@ -1,5 +1,5 @@
 /*
-Student: Bizaba Loic
+Student: Nsabimana Simon Brice
 Project: FoodSafe Inspect
 Phase V - PL/SQL Development
 Script: 03_get_total_points.sql

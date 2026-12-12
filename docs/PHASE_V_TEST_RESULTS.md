@@ -1,8 +1,8 @@
-# FoodSafe Inspect – Phase V Test Results
+# FoodSafe Inspect â€“ Phase V Test Results
 
-**Student:** Bizaba Loic  
-**Student ID:** [INSERT STUDENT ID]  
-**Group:** [INSERT GROUP]  
+**Student:** Nsabimana Simon Brice
+**Student ID:** 27451
+**Group:** Thursday Group D
 **Project:** FoodSafe Inspect
 
 ## 1. Function tests
@@ -50,11 +50,11 @@ Status: PASS.
 
 | Query | Function | Observed evidence | Status |
 |---|---|---|---|
-| 01 – Facility ranking | RANK() | 13,545 rows selected; tied scores share ranks | PASS |
-| 02 – Latest inspection | ROW_NUMBER() | 13,545 rows selected; one latest row per facility | PASS |
-| 03 – Previous inspection comparison | LAG() | 67,573 rows selected; previous scores and changes displayed | PASS |
-| 04 – Cumulative inspections | SUM() OVER() | 860 rows selected in the captured output | PASS – retain output |
-| 05 – Violation frequency ranking | DENSE_RANK() | 79 violation types returned; tied frequencies share ranks | PASS |
+| 01 â€“ Facility ranking | RANK() | 13,545 rows selected; tied scores share ranks | PASS |
+| 02 â€“ Latest inspection | ROW_NUMBER() | 13,545 rows selected; one latest row per facility | PASS |
+| 03 â€“ Previous inspection comparison | LAG() | 67,573 rows selected; previous scores and changes displayed | PASS |
+| 04 â€“ Cumulative inspections | SUM() OVER() | 860 rows selected in the captured output | PASS â€“ retain output |
+| 05 â€“ Violation frequency ranking | DENSE_RANK() | 79 violation types returned; tied frequencies share ranks | PASS |
 
 ## 5. Compilation
 

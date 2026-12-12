@@ -1,9 +1,9 @@
 
 /*
 ============================================================
-Student Name : Bizaba Loic
-Student ID   : [INSERT STUDENT ID]
-Group        : [INSERT GROUP]
+Student Name : Nsabimana Simon Brice
+Student ID   : 27451
+Group        : Thursday Group D
 Project      : FoodSafe Inspect
 Phase        : V - PL/SQL Development
 Script       : 02_test_procedures.sql

@@ -1,9 +1,9 @@
 
 /*
 ============================================================
-Student Name : Bizaba Loic
-Student ID   : [27451]
-Group        : [d]
+Student Name : Nsabimana Simon Brice
+Student ID   : 27451
+Group        : Thursday Group D
 Project      : FoodSafe Inspect
 Course       : INSY 8311 - Database Development with PL/SQL
 Phase        : V - PL/SQL Development

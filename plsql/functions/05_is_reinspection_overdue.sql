@@ -1,5 +1,5 @@
 /*
-Student: Bizaba Loic
+Student: Nsabimana Simon Brice
 Project: FoodSafe Inspect
 Phase V - PL/SQL Development
 Script: 05_is_reinspection_overdue.sql

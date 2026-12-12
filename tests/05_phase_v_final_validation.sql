@@ -1,6 +1,6 @@
--- Student: Bizaba Loic
--- Student ID: [INSERT STUDENT ID]
--- Group: [INSERT GROUP]
+-- Student: Nsabimana Simon Brice
+-- Student ID: 27451
+-- Group: Thursday Group D
 -- Project: FoodSafe Inspect
 -- Phase V: Final validation
 
