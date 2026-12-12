@@ -161,6 +161,16 @@ The project explores smart automation through scheduler-based monitoring, alerts
 
 ---
 
+## Phase I: Business Process Diagram
+
+The Phase I business process diagram illustrates the FoodSafe Inspect business workflow.
+
+**View the interactive diagram:** [FoodSafe Inspect – Business Process Diagram](PASTE_THE_PHASE_I_DIAGRAM_URL_HERE)
+
+The original editable diagrams.net file is also available at:
+
+`docs/business_process/foodsafe_business_process.drawio`
+
 **Project:** FoodSafe Inspect  
 **Course:** INSY 8311 Final Practicum  
 **Database:** Oracle Database 21c XE  
